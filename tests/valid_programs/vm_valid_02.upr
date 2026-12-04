@@ -1,0 +1,23 @@
+PROGRAM vm2 {
+    INT x = 3;
+    IF (x > 10) {
+        PRINT("big");
+    } ELSE {
+        PRINT("small");
+    }
+    FOR (INT i = 0; i < 3; i = i + 1) {
+        IF (i == 1) {
+            CONTINUE;
+        }
+        PRINT(i);
+    }
+    INT j = 0;
+    WHILE (j < 2) {
+        j += 1;
+    }
+    PRINT(j);
+    DO {
+        j = j - 1;
+    } WHILE (j > 0);
+    PRINT(j);
+}

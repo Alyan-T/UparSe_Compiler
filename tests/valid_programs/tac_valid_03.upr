@@ -1,0 +1,15 @@
+PROGRAM tac3 {
+    FUNC INT square(INT n) {
+        RETURN n * n;
+    }
+    FUNC FLOAT half(FLOAT x) {
+        RETURN x / 2.0;
+    }
+    INT arr[3] = {1, 2, 3};
+    INT total = 0;
+    FOR (INT i = 0; i < 3; i = i + 1) {
+        total += arr[i];
+    }
+    PRINT(square(total));
+    PRINT(half(total));
+}

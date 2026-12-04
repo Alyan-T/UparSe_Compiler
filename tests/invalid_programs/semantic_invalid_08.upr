@@ -1,0 +1,8 @@
+PROGRAM bad8 {
+    INT x = 1;
+    SWITCH (x) {
+        CASE 1: { PRINT("one"); }
+        DEFAULT: { PRINT("d1"); }
+        DEFAULT: { PRINT("d2"); }
+    }
+}

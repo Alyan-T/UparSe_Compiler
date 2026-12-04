@@ -1,0 +1,6 @@
+PROGRAM bad4 {
+    FUNC INT add(INT a, INT b) {
+        RETURN a + b;
+    }
+    INT x = add(1);
+}

@@ -1,0 +1,5 @@
+PROGRAM vmerr1 {
+    INT a;
+    READ(a);
+    PRINT(10 / a);
+}

@@ -1,0 +1,5 @@
+PROGRAM bad5 {
+    FUNC INT wrong() {
+        RETURN "x";
+    }
+}

@@ -1,0 +1,28 @@
+PROGRAM tac2 {
+    INT x = 3;
+    IF (x > 10) {
+        PRINT("big");
+    } ELSE {
+        IF (x > 0) {
+            PRINT("positive");
+        } ELSE {
+            PRINT("non-positive");
+        }
+    }
+    SWITCH (x) {
+        CASE 1: { PRINT("one"); }
+        CASE 3: { PRINT("three"); BREAK; }
+        DEFAULT: { PRINT("other"); }
+    }
+    FOR (INT i = 0; i < 3; i = i + 1) {
+        IF (i == 1) { CONTINUE; }
+        PRINT(i);
+    }
+    INT j = 0;
+    WHILE (j < 2) {
+        j += 1;
+    }
+    DO {
+        j = j - 1;
+    } WHILE (j > 0);
+}

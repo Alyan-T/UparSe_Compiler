@@ -1,0 +1,11 @@
+PROGRAM vm1 {
+    INT a = 5;
+    INT b = 2;
+    PRINT(a + b * 3);
+    PRINT(a / b);
+    PRINT(a % b);
+    FLOAT f = a / 2.0;
+    PRINT(f);
+    BOOL ok = a > b AND NOT FALSE;
+    PRINT(ok);
+}

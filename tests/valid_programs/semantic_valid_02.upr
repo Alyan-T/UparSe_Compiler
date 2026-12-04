@@ -1,0 +1,16 @@
+PROGRAM valid2 {
+    FUNC INT twice(INT x) {
+        RETURN x + x;
+    }
+    FUNC FLOAT twice(FLOAT x) {
+        RETURN x + x;
+    }
+    INT i = twice(3);
+    FLOAT f = twice(2.5);
+    INT arr[3] = {1, 2, 3};
+    INT total = 0;
+    FOR (INT k = 0; k < 3; k = k + 1) {
+        total += arr[k];
+    }
+    PRINT(total);
+}

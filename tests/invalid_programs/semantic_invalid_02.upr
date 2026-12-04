@@ -1,0 +1,3 @@
+PROGRAM bad2 {
+    INT a = b;
+}

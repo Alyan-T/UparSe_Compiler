@@ -1,0 +1,6 @@
+/* block
+   comment */
+PROGRAM comments {
+    // line comment
+    STRING s = "hello // not a comment /* still string */";
+}

@@ -1,0 +1,4 @@
+PROGRAM vmerr2 {
+    INT a[2] = {1, 2};
+    PRINT(a[5]);
+}

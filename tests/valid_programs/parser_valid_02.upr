@@ -1,0 +1,28 @@
+PROGRAM demo2 {
+    INT x = 3;
+    IF (x > 10) {
+        PRINT("big");
+    } ELSE {
+        IF (x > 0) {
+            PRINT("positive");
+        } ELSE {
+            PRINT("non-positive");
+        }
+    }
+    SWITCH (x) {
+        CASE 1: { PRINT("one"); }
+        DEFAULT: { PRINT("other"); }
+    }
+    FOR (INT i = 0; i < 3; i = i + 1) {
+        PRINT(i);
+    }
+    INT j = 0;
+    WHILE (j < 2) {
+        PRINT(j);
+        j += 1;
+    }
+    DO {
+        PRINT(j);
+        j = j + 1;
+    } WHILE (j < 5);
+}

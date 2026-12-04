@@ -1,0 +1,32 @@
+=== BEFORE ===
+read a
+read b
+t1 = a * b
+t2 = a * b
+t3 = t1 + t2
+x = t3
+t4 = a * b
+y = t4
+print x
+print y
+=== CFG ===
+B0: [0..9] 'read a' .. 'print y' succ=-
+    read a
+    read b
+    t1 = a * b
+    t2 = a * b
+    t3 = t1 + t2
+    x = t3
+    t4 = a * b
+    y = t4
+    print x
+    print y
+=== AFTER ===
+read a
+read b
+t1 = a * b
+t3 = t1 + t1
+x = t3
+y = t1
+print t3
+print t1

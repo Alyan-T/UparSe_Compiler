@@ -1,0 +1,8 @@
+SCOPE global level=0
+  a: var INT @ 2:5
+  b: var FLOAT @ 3:5
+  c: var FLOAT @ 4:5
+  ch: var CHAR @ 6:5
+  msg: var STRING @ 7:5
+  ok: var BOOL @ 5:5
+FUNCTIONS

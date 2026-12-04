@@ -1,0 +1,20 @@
+Program(demo1) @ 1:1
+  VarDecl(INT a) @ 2:5
+    Literal(INTLIT:10) @ 2:13
+  VarDecl(INT b) @ 3:5
+    Literal(INTLIT:20) @ 3:13
+  VarDecl(INT c) @ 4:5
+    BinaryOp(PLUS) @ 4:15
+      Name(a) @ 4:13
+      BinaryOp(STAR) @ 4:19
+        Name(b) @ 4:17
+        Literal(INTLIT:2) @ 4:21
+  VarDecl(BOOL ok) @ 5:5
+    BinaryOp(AND) @ 5:22
+      BinaryOp(GE) @ 5:17
+        Name(a) @ 5:15
+        Name(b) @ 5:20
+      UnaryOp(NOT) @ 5:26
+        Literal(FALSE:False) @ 5:30
+  PrintStmt @ 6:5
+    Name(c) @ 6:11

@@ -1,0 +1,8 @@
+PROGRAM vm3 {
+    INT x = 3;
+    SWITCH (x) {
+        CASE 1: { PRINT("one"); }
+        CASE 3: { PRINT("three"); BREAK; }
+        DEFAULT: { PRINT("other"); }
+    }
+}

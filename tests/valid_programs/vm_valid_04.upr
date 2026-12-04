@@ -1,0 +1,18 @@
+PROGRAM vm4 {
+    FUNC INT square(INT n) {
+        RETURN n * n;
+    }
+    FUNC INT sum(INT a[], INT size) {
+        INT total = 0;
+        FOR (INT i = 0; i < size; i = i + 1) {
+            total += a[i];
+        }
+        RETURN total;
+    }
+    INT nums[3] = {1, 2, 3};
+    PRINT(square(nums[2]));
+    PRINT(sum(nums, 3));
+    INT v;
+    READ(v);
+    PRINT(v + 1);
+}

@@ -1,0 +1,12 @@
+PROGRAM tac4 {
+    FUNC VOID greet() {
+        PRINT("hello");
+        RETURN;
+    }
+    CHAR ch = 'A';
+    INT value;
+    READ(value);
+    PRINT(value);
+    PRINT(ch);
+    greet();
+}

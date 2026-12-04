@@ -1,0 +1,5 @@
+PROGRAM demo1 {
+    INT a = 10;
+    FLOAT b = 3.14;
+    INT c = a + b * 2;
+}

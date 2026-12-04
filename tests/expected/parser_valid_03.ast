@@ -1,0 +1,50 @@
+Program(demo3) @ 1:1
+  FuncDecl(INT square) @ 2:5
+    Param(INT n) @ 2:21
+    Block @ 2:28
+      ReturnStmt @ 3:9
+        BinaryOp(STAR) @ 3:18
+          Name(n) @ 3:16
+          Name(n) @ 3:20
+  FuncDecl(INT sumarray) @ 5:5
+    Param(INT a[]) @ 5:23
+    Param(INT size) @ 5:32
+    Block @ 5:42
+      VarDecl(INT total) @ 6:9
+        Literal(INTLIT:0) @ 6:21
+      ForStmt @ 7:9
+        VarDecl(INT i) @ 7:14
+          Literal(INTLIT:0) @ 7:22
+        BinaryOp(LT) @ 7:27
+          Name(i) @ 7:25
+          Name(size) @ 7:29
+        AssignOp(ASSIGN) @ 7:37
+          Name(i) @ 7:35
+          BinaryOp(PLUS) @ 7:41
+            Name(i) @ 7:39
+            Literal(INTLIT:1) @ 7:43
+        Block @ 7:46
+          ExprStmt @ 8:13
+            AssignOp(PLUSEQ) @ 8:19
+              Name(total) @ 8:13
+              ArrayAccess @ 8:22
+                Name(a) @ 8:22
+                Name(i) @ 8:24
+      ReturnStmt @ 10:9
+        Name(total) @ 10:16
+  VarDecl(INT nums[5]) @ 12:5
+    Literal(INTLIT:1) @ 12:20
+    Literal(INTLIT:2) @ 12:23
+    Literal(INTLIT:3) @ 12:26
+    Literal(INTLIT:4) @ 12:29
+    Literal(INTLIT:5) @ 12:32
+  VarDecl(INT answer) @ 13:5
+    Call(sumarray) @ 13:18
+      Name(nums) @ 13:27
+      Literal(INTLIT:5) @ 13:33
+  PrintStmt @ 14:5
+    Call(square) @ 14:11
+      Name(answer) @ 14:18
+  VarDecl(INT userValue) @ 15:5
+  ReadStmt @ 16:5
+    Name(userValue) @ 16:10

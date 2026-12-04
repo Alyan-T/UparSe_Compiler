@@ -1,0 +1,11 @@
+PROGRAM opt3 {
+    FUNC VOID f() {
+        PRINT("hi");
+        RETURN;
+    }
+    INT a = 1;
+    a + 2;
+    INT used = a + 3;
+    PRINT(used);
+    f();
+}

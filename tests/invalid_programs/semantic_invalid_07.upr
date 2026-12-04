@@ -1,0 +1,5 @@
+PROGRAM bad7 {
+    IF (1) {
+        PRINT("x");
+    }
+}

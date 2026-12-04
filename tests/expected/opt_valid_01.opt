@@ -1,0 +1,36 @@
+=== BEFORE ===
+a = 2
+b = 3
+t1 = a + b
+c = t1
+d = c
+t2 = d * 2
+e = t2
+t3 = e / 2
+t4 = float(t3)
+f = t4
+print e
+print f
+=== CFG ===
+B0: [0..11] 'a = 2' .. 'print f' succ=-
+    a = 2
+    b = 3
+    t1 = a + b
+    c = t1
+    d = c
+    t2 = d * 2
+    e = t2
+    t3 = e / 2
+    t4 = float(t3)
+    f = t4
+    print e
+    print f
+=== AFTER ===
+a = 2
+b = 3
+c = 5
+d = 5
+e = 10
+f = 5
+print 10
+print 5

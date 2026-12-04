@@ -1,0 +1,3 @@
+PROGRAM bad {
+    IF (TRUE) PRINT("x");
+}

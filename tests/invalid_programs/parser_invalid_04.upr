@@ -1,0 +1,3 @@
+PROGRAM bad {
+    FUNC square(INT n) { RETURN n; }
+}

@@ -1,0 +1,9 @@
+PROGRAM tac1 {
+    INT a = 5;
+    INT b = 2;
+    INT c = a + b * 3;
+    FLOAT d = c / 2.0;
+    BOOL e = a > b AND NOT FALSE;
+    PRINT(c);
+    PRINT(d);
+}

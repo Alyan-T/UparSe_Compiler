@@ -1,0 +1,5 @@
+PROGRAM ops {
+    BOOL ok = TRUE;
+    IF (a >= 10 AND b != 2 OR NOT ok) { a += 3; }
+    SWITCH (a) { CASE 1: { PRINT("x"); } DEFAULT: { PRINT('y'); } }
+}

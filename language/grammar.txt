@@ -1,0 +1,289 @@
+================================================================================
+UparSe FORMAL GRAMMAR (BNF)
+
+
+PREFERRED SOURCE WORDS (UparSe updated syntax)
+  The lexer accepts the preferred spellings below and emits the existing
+  terminal shown on the right. Older spellings are also accepted. This means
+  the parser productions below remain valid without changing later phases.
+
+  START      -> PROGRAM       INTEGER   -> INT
+  DECIMAL    -> FLOAT         CHARACTER -> CHAR
+  TEXT       -> STRING        BOOLEAN   -> BOOL
+  FUNCTION   -> FUNC          GIVEBACK  -> RETURN
+  WHEN       -> IF            OTHERWISE -> ELSE
+  SHOW       -> PRINT         INPUT     -> READ
+
+  Preferred example:
+    START Demo {
+        INTEGER age = 20;
+        WHEN (age >= 18) { SHOW("Eligible"); }
+        OTHERWISE { SHOW("Not eligible"); }
+    }
+
+NOTATION
+  <name>        nonterminal
+  ::=           "is defined as"
+  |             alternation
+  ε             empty string (no tokens consumed)
+  UPPERCASE     terminal token (produced by the lexer)
+  lower_case    token category: id, intlit, floatlit, charlit, stringlit
+
+NOTE: This is canonical BNF. Optional/repetition constructs are written with
+      helper nonterminals, never with EBNF '*' or '?' inside the productions.
+
+--------------------------------------------------------------------------------
+1. TERMINALS (token names used by lexer.py and parser.py)
+--------------------------------------------------------------------------------
+Keywords:
+  PROGRAM FUNC RETURN VOID
+  INT FLOAT CHAR STRING BOOL
+  TRUE FALSE
+  IF ELSE SWITCH CASE DEFAULT
+  FOR WHILE DO BREAK CONTINUE
+  PRINT READ
+  AND OR NOT
+
+Literals and identifiers:
+  ID INTLIT FLOATLIT CHARLIT STRINGLIT
+
+Delimiters / punctuation:
+  LBRACE RBRACE LPAREN RPAREN LBRACKET RBRACKET SEMI COMMA COLON
+
+Operators:
+  PLUS MINUS STAR SLASH PERCENT
+  ASSIGN PLUSEQ MINUSEQ MULEQ DIVEQ MODEQ
+  EQ NE LT LE GT GE
+
+End of input:
+  EOF
+
+--------------------------------------------------------------------------------
+2. PROGRAM AND BLOCKS
+--------------------------------------------------------------------------------
+<program>          ::= PROGRAM ID LBRACE <block> RBRACE EOF
+<block>            ::= <item-list>
+<item-list>        ::= <item> <item-list> | ε
+<item>             ::= <var-decl> | <func-decl> | <statement>
+<block-stmt>       ::= LBRACE <block> RBRACE
+
+--------------------------------------------------------------------------------
+3. TYPES AND VARIABLE DECLARATIONS
+--------------------------------------------------------------------------------
+<type>             ::= INT | FLOAT | CHAR | STRING | BOOL
+<ret-type>         ::= <type> | VOID
+
+<var-decl>         ::= <type> ID <var-suffix> SEMI
+<var-suffix>       ::= <array-suffix> <array-init> | ASSIGN <expr> | ε
+<array-suffix>     ::= LBRACKET INTLIT RBRACKET
+<array-init>       ::= ASSIGN LBRACE <expr-list> RBRACE | ε
+
+<expr-list>        ::= <expr> <expr-list-tail>
+<expr-list-tail>   ::= COMMA <expr> <expr-list-tail> | ε
+
+--------------------------------------------------------------------------------
+4. FUNCTION DECLARATIONS
+--------------------------------------------------------------------------------
+<func-decl>        ::= FUNC <ret-type> ID LPAREN <param-list-opt> RPAREN <block-stmt>
+<param-list-opt>   ::= <param-list> | ε
+<param-list>       ::= <param> <param-list-tail>
+<param-list-tail>  ::= COMMA <param> <param-list-tail> | ε
+<param>            ::= <type> ID <param-array-tail>
+<param-array-tail> ::= LBRACKET RBRACKET | ε
+
+--------------------------------------------------------------------------------
+5. STATEMENTS
+--------------------------------------------------------------------------------
+<statement>        ::= <expr-stmt>
+                     | <if-stmt>
+                     | <switch-stmt>
+                     | <for-stmt>
+                     | <while-stmt>
+                     | <do-stmt>
+                     | <print-stmt>
+                     | <read-stmt>
+                     | <return-stmt>
+                     | <break-stmt>
+                     | <continue-stmt>
+                     | <block-stmt>
+                     | SEMI
+
+<expr-stmt>        ::= <expr> SEMI
+
+<if-stmt>          ::= IF LPAREN <expr> RPAREN <block-stmt> <else-part>
+<else-part>        ::= ELSE <block-stmt> | ε
+
+<switch-stmt>      ::= SWITCH LPAREN <expr> RPAREN LBRACE <case-list> RBRACE
+<case-list>        ::= <case> <case-list> | ε
+<case>             ::= <case-label> <block-stmt>
+<case-label>       ::= CASE <literal> COLON | DEFAULT COLON
+<literal>          ::= INTLIT | CHARLIT
+
+<for-stmt>         ::= FOR LPAREN <for-init> SEMI <expr-opt> SEMI <for-update> RPAREN <block-stmt>
+<for-init>         ::= <type> ID <var-suffix> | <expr> | ε
+<for-update>       ::= <expr> | ε
+
+<while-stmt>       ::= WHILE LPAREN <expr> RPAREN <block-stmt>
+<do-stmt>          ::= DO <block-stmt> WHILE LPAREN <expr> RPAREN SEMI
+
+<print-stmt>       ::= PRINT LPAREN <expr> RPAREN SEMI
+<read-stmt>        ::= READ LPAREN <lvalue> RPAREN SEMI
+<return-stmt>      ::= RETURN <expr-opt> SEMI
+<break-stmt>       ::= BREAK SEMI
+<continue-stmt>    ::= CONTINUE SEMI
+
+<expr-opt>         ::= <expr> | ε
+
+<lvalue>           ::= ID <index-list>
+<index-list>       ::= LBRACKET <expr> RBRACKET <index-list> | ε
+
+--------------------------------------------------------------------------------
+6. EXPRESSIONS (precedence encoded from lowest to highest)
+--------------------------------------------------------------------------------
+<expr>             ::= <assign-expr>
+
+<assign-expr>      ::= <or-expr> <assign-tail>
+<assign-tail>      ::= <assign-op> <assign-expr> | ε
+<assign-op>        ::= ASSIGN | PLUSEQ | MINUSEQ | MULEQ | DIVEQ | MODEQ
+
+<or-expr>          ::= <and-expr> <or-tail>
+<or-tail>          ::= OR <and-expr> <or-tail> | ε
+
+<and-expr>         ::= <eq-expr> <and-tail>
+<and-tail>         ::= AND <eq-expr> <and-tail> | ε
+
+<eq-expr>          ::= <rel-expr> <eq-tail>
+<eq-tail>          ::= EQ <rel-expr> <eq-tail> | NE <rel-expr> <eq-tail> | ε
+
+<rel-expr>         ::= <add-expr> <rel-tail>
+<rel-tail>         ::= LT <add-expr> <rel-tail> | LE <add-expr> <rel-tail>
+                     | GT <add-expr> <rel-tail> | GE <add-expr> <rel-tail> | ε
+
+<add-expr>         ::= <mul-expr> <add-tail>
+<add-tail>         ::= PLUS <mul-expr> <add-tail> | MINUS <mul-expr> <add-tail> | ε
+
+<mul-expr>         ::= <unary-expr> <mul-tail>
+<mul-tail>         ::= STAR <unary-expr> <mul-tail> | SLASH <unary-expr> <mul-tail>
+                     | PERCENT <unary-expr> <mul-tail> | ε
+
+<unary-expr>       ::= NOT <unary-expr>
+                     | MINUS <unary-expr>
+                     | PLUS <unary-expr>
+                     | <postfix-expr>
+
+<postfix-expr>     ::= <primary> <postfix-tail>
+<postfix-tail>     ::= LBRACKET <expr> RBRACKET <postfix-tail> | ε
+
+<primary>          ::= ID <id-tail>
+                     | INTLIT
+                     | FLOATLIT
+                     | CHARLIT
+                     | STRINGLIT
+                     | TRUE
+                     | FALSE
+                     | LPAREN <expr> RPAREN
+
+<id-tail>          ::= LPAREN <arg-list-opt> RPAREN | ε
+<arg-list-opt>     ::= <arg-list> | ε
+<arg-list>         ::= <expr> <arg-tail>
+<arg-tail>         ::= COMMA <expr> <arg-tail> | ε
+
+================================================================================
+7. OPERATOR PRECEDENCE AND ASSOCIATIVITY (highest first)
+================================================================================
+  1  primary (literal, id, call, index, parentheses)   n/a
+  2  unary NOT, -, +                                   right
+  3  *, /, %                                           left
+  4  +, -                                              left
+  5  >, <, >=, <=                                      left
+  6  ==, !=                                            left
+  7  AND                                               left
+  8  OR                                                left
+  9  =, +=, -=, *=, /=, %=                             right
+
+Implementation note: the right-recursive BNF tails for levels 3-8 are coded as
+loops in the recursive-descent parser so that the resulting AST is
+LEFT-associative. Assignment tail is kept recursive so the AST is
+RIGHT-associative. This distinction is a common viva question.
+
+================================================================================
+8. GRAMMAR AMBIGUITIES AND THEIR RESOLUTION
+================================================================================
+8.1 Dangling else
+    Ambiguous version:
+        <if-stmt> ::= IF LPAREN E RPAREN S | IF LPAREN E RPAREN S ELSE S
+    Resolution in UparSe: both branches MUST be brace-delimited blocks
+        <if-stmt> ::= IF ( E ) <block-stmt> [ ELSE <block-stmt> ]
+    Since ELSE can only follow a complete RBRACE, there is no choice of which
+    IF it attaches to. This is removal by grammar design, not a parser hack.
+
+8.2 Left recursion in expressions
+    Ambiguous/left-recursive version:
+        <expr> ::= <expr> PLUS <expr> | ID
+    Resolution: layered nonterminals + right-recursive tails
+        <add-expr> ::= <mul-expr> <add-tail>
+        <add-tail> ::= PLUS <mul-expr> <add-tail> | ε
+    This also encodes precedence and associativity.
+
+8.3 Left factoring of ID
+    Problem: ID can start a variable, an array access or a function call:
+        <primary> ::= ID | ID LPAREN args RPAREN
+    Both alternatives begin with ID, so LL(1) needs one token of lookahead.
+    Resolution:
+        <primary> ::= ID <id-tail>
+        <id-tail> ::= LPAREN <arg-list-opt> RPAREN | ε
+    The parser consumes ID once, then decides using the NEXT token.
+
+8.4 Assignment vs expression statement
+    Assignment is an expression, not a separate statement production. Therefore
+    there is only one statement starting with ID: <expr> SEMI.
+
+8.5 ELSE IF chains
+    Not a grammar production. Users write ELSE { IF (...) {...} }, so no
+    special-case rule is needed.
+
+8.6 Switch fall-through
+    Disallowed by language definition: each CASE body is a block and control
+    leaves the switch at its end. BREAK is an explicit early exit.
+
+8.7 Empty alternatives
+    <item-list>, <else-part>, <expr-opt>, <for-init>, <for-update> and several
+    tails can be ε. FIRST/FOLLOW sets in Phase 3 will confirm LL(1) decisions.
+
+================================================================================
+9. CHOMSKY HIERARCHY CLASSIFICATION
+================================================================================
+Classification: UparSe's syntax grammar is CONTEXT-FREE (Type 2).
+
+Justification:
+  * Every production has exactly ONE nonterminal on the left-hand side.
+  * No production depends on surrounding symbols (no context such as
+    "a B only when preceded by C"), so it is not context-sensitive (Type 1).
+  * It is more powerful than regular (Type 3) because it needs nested,
+    balanced constructs: IF { IF { ... } }, parenthesised expressions,
+    function bodies and array brackets. A finite automaton cannot count
+    arbitrary nesting depth; a pushdown automaton can.
+
+Layered view (important for viva):
+  * Lexical layer (identifiers, numbers, comments, keywords) = Type 3 regular
+    languages, implemented with regexes + finite state machines in Phase 2.
+  * Syntax layer (this BNF) = Type 2 context-free, implemented by recursive
+    descent in Phase 3.
+  * Static semantics (declared before use, type checks, argument counts,
+    return types) are NOT expressible in CFG form. They are handled in Phase 4
+    with a symbol table; they behave like context-sensitive constraints but we
+    do not claim the grammar itself is Type 1.
+
+================================================================================
+10. LL(1) READINESS NOTE
+================================================================================
+The grammar was written so that each decision point can be made with a single
+lookahead token:
+  * type keywords distinguish declarations from statements,
+  * FUNC distinguishes function declarations,
+  * ID <id-tail> is left-factored,
+  * all binary levels use separate tail nonterminals.
+FIRST and FOLLOW sets, the LL(1) parsing table and the transformation demos
+(left recursion elimination, left factoring, dangling else) are produced in
+Phase 3. LR(0)/SLR(1)/CLR(1)/LALR(1) tables are demonstrated there as study
+material, clearly separated from the actual recursive-descent implementation.

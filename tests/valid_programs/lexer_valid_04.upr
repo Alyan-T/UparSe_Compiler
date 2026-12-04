@@ -1,0 +1,5 @@
+PROGRAM extra {
+    INT _x1 = 7;
+    CHAR c = 'A';
+    BOOL b = NOT TRUE;
+}

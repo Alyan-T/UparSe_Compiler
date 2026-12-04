@@ -1,0 +1,13 @@
+PROGRAM valid1 {
+    INT a = 5;
+    FLOAT b = a;
+    FLOAT c = a + 2.5;
+    BOOL ok = a < c AND TRUE;
+    CHAR ch = 'A';
+    STRING msg = "hi";
+    IF (ok) {
+        INT local = 10;
+        PRINT(local);
+    }
+    a = 20;
+}

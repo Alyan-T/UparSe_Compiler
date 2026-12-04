@@ -1,0 +1,9 @@
+SCOPE global level=0
+  arr: array INT[3] @ 10:5
+  f: var FLOAT @ 9:5
+  i: var INT @ 8:5
+  total: var INT @ 11:5
+  twice(INT) -> INT @ 2:5
+FUNCTIONS
+  twice(INT) -> INT @ 2:5
+  twice(FLOAT) -> FLOAT @ 5:5

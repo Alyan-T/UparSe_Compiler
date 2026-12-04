@@ -1,0 +1,4 @@
+PROGRAM bad {
+    INT a = 10
+    PRINT(a);
+}

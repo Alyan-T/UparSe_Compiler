@@ -1,0 +1,10 @@
+PROGRAM|'PROGRAM'|'PROGRAM'|3:1|KEYWORD
+ID|'comments'|'comments'|3:9|IDENTIFIER
+LBRACE|'{'|'{'|3:18|DELIMITER
+STRING|'STRING'|'STRING'|5:5|KEYWORD
+ID|'s'|'s'|5:12|IDENTIFIER
+ASSIGN|'='|'='|5:14|OPERATOR
+STRINGLIT|'hello // not a comment /* still string */'|'"hello // not a comment /* still string */"'|5:16|STRING
+SEMI|';'|';'|5:59|DELIMITER
+RBRACE|'}'|'}'|6:1|DELIMITER
+EOF|''|''|6:2|EOF

@@ -1,0 +1,3 @@
+PROGRAM bad {
+    STRING s = "a\q";
+}

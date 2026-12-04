@@ -1,0 +1,5 @@
+PROGRAM vmerr3 {
+    INT v;
+    READ(v);
+    PRINT(v);
+}

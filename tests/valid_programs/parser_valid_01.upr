@@ -1,0 +1,7 @@
+PROGRAM demo1 {
+    INT a = 10;
+    INT b = 20;
+    INT c = a + b * 2;
+    BOOL ok = a >= b AND NOT FALSE;
+    PRINT(c);
+}

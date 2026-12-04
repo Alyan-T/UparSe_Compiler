@@ -1,0 +1,6 @@
+PROGRAM bad9 {
+    CHAR c = 'a';
+    SWITCH (c) {
+        CASE 1: { PRINT("x"); }
+    }
+}

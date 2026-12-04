@@ -1,0 +1,13 @@
+START NewSyntaxDemo {
+    INTEGER age = 20;
+    DECIMAL score = 87.5;
+    BOOLEAN eligible = TRUE;
+
+    WHEN (age >= 18 AND eligible) {
+        SHOW("Eligible");
+    } OTHERWISE {
+        SHOW("Not eligible");
+    }
+
+    SHOW(score);
+}

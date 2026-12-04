@@ -1,0 +1,17 @@
+PROGRAM demo3 {
+    FUNC INT square(INT n) {
+        RETURN n * n;
+    }
+    FUNC INT sumarray(INT a[], INT size) {
+        INT total = 0;
+        FOR (INT i = 0; i < size; i = i + 1) {
+            total += a[i];
+        }
+        RETURN total;
+    }
+    INT nums[5] = {1, 2, 3, 4, 5};
+    INT answer = sumarray(nums, 5);
+    PRINT(square(answer));
+    INT userValue;
+    READ(userValue);
+}

@@ -1,0 +1,10 @@
+PROGRAM opt2 {
+    INT a;
+    INT b;
+    READ(a);
+    READ(b);
+    INT x = a * b + a * b;
+    INT y = a * b;
+    PRINT(x);
+    PRINT(y);
+}

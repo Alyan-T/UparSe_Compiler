@@ -1,0 +1,10 @@
+PROGRAM opt1 {
+    INT a = 2;
+    INT b = 3;
+    INT c = a + b;
+    INT d = c;
+    INT e = d * 2;
+    FLOAT f = e / 2;
+    PRINT(e);
+    PRINT(f);
+}
