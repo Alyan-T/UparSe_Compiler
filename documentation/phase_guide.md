@@ -1,7 +1,3 @@
-# Seven-Phase Demonstration Guide
-
-This guide explains what to show and what to say in a viva. Start with one short `.upr` program and follow the same source through all phases.
-
 ## Phase 1 — Language specification
 **Show:** `language/grammar.txt`.
 

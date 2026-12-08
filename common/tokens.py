@@ -1,11 +1,3 @@
-"""
-Shared Token definition for all seven phases.
-
-Owner: Member 1 (other phases only import this file).
-Token.type is ALWAYS exactly one of the BNF terminal names in language/grammar.txt.
-Token.category is a broad class used in documentation and error messages.
-"""
-
 from dataclasses import dataclass
 from typing import Any
 

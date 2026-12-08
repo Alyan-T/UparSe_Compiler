@@ -1,5 +1,4 @@
-================================================================================
-UparSe FORMAL GRAMMAR (BNF)
+UparSe FORMAL GRAMMAR
 
 
 PREFERRED SOURCE WORDS (UparSe updated syntax)
@@ -28,10 +27,7 @@ NOTATION
   ε             empty string (no tokens consumed)
   UPPERCASE     terminal token (produced by the lexer)
   lower_case    token category: id, intlit, floatlit, charlit, stringlit
-
-NOTE: This is canonical BNF. Optional/repetition constructs are written with
-      helper nonterminals, never with EBNF '*' or '?' inside the productions.
-
+  
 --------------------------------------------------------------------------------
 1. TERMINALS (token names used by lexer.py and parser.py)
 --------------------------------------------------------------------------------

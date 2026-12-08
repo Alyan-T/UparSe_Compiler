@@ -31,7 +31,7 @@ This checklist distinguishes features implemented in the runnable compiler from 
 | Phase 3: operator precedence | Implemented through layered expression parsing. |
 | Phase 3: shift-reduce, LR(0), SLR(1), CLR(1), LALR(1) tables | Not implemented as runtime parser modes. These require a separate study/demo artifact before claiming full coverage. |
 | Phase 4: AST | Implemented. |
-| Phase 4: symbol table, scopes, type checks, conversions, function validation | Implemented in the semantic package; review exact supported rules before viva. |
+| Phase 4: symbol table, scopes, type checks, conversions, function validation | Implemented in the semantic package |
 | Phase 4: DAG | AST-expression DAG support exists in `semantic/dag.py`; TAC-level DAG optimization exists in `optimizer/dag_opt.py`. |
 | Phase 4: explicit SDD/SDT and S-/L-attributed evaluation | Not currently exposed as a separate executable attribute-grammar engine. Explain the semantic checks as AST traversal, and prepare explicit attribute-rule examples. |
 | Phase 4: overloading and polymorphism | Do not claim polymorphism. Function overloading must be verified against the current symbol-table implementation before demonstration. |

@@ -1,14 +1,3 @@
-"""
-PHASE 5 — THREE ADDRESS CODE GENERATOR for UparSe.
-
-Input : annotated Program AST + SymbolTable from Phase 4
-Output: list[TACInstr]
-
-A TAC instruction has at most three addresses: one result and two operands.
-Complex expressions are flattened into temporaries (t1, t2, ...); control flow
-uses labels and goto/ifFalse instructions.
-"""
-
 from dataclasses import dataclass
 from typing import Any
 

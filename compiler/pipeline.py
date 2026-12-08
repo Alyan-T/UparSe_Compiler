@@ -1,9 +1,4 @@
-"""Coordinates the seven compiler phases without mixing their logic.
 
-Each phase remains independently testable in its own package. This module
-defines the public end-to-end workflow and keeps intermediate results so
-students can inspect every representation during a viva.
-"""
 from dataclasses import dataclass
 from typing import Any
 

@@ -33,9 +33,3 @@ Tested with Streamlit 1.67.0: 6/6 checks PASS.
 - Tabs: Output / Tokens / AST / TAC / Target / Registers.
 - Pipeline status chips, cost + register metrics, download buttons.
 - Clean error display for lexer/parser/semantic/codegen/VM failures.
-
-## Academic note
-
-Streamlit is an **optional demo dependency**. The compiler core (`lexer/`,
-`parser/`, `semantic/`, `intermediate/`, `optimizer/`, `target/`, `main.py`)
-still uses Python standard library only. Mention this acknowledgement in viva.

@@ -20,7 +20,7 @@ START Demo {
 
 ## Preferred keywords
 
-| Purpose | Preferred UparSe spelling | Previous spelling (also accepted) |
+| Purpose | Preferred UparSe spelling | Previous spelling |
 |---|---|---|
 | Program start | `START` | `PROGRAM` |
 | Integer | `INTEGER` | `INT` |

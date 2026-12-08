@@ -1,15 +1,6 @@
-"""
-Reserved word and operator tables derived from language/specification.md.
-
-Owner: Member 1. The lexer imports these tables; no scanning logic is here.
-"""
-
 from common import tokens as T
 
 
-# Preferred language words. These are deliberately mapped to the same
-# internal token types so the parser and later compiler phases stay stable.
-# The older spellings remain accepted for backward compatibility.
 KEYWORDS = {
     # Program and functions
     "START": T.PROGRAM, "FUNCTION": T.FUNC, "GIVEBACK": T.RETURN,
@@ -34,15 +25,13 @@ KEYWORDS = {
     # Logical operators
     "AND": T.AND, "OR": T.OR, "NOT": T.NOT,
 
-    # Legacy spellings (still recognized)
+    # Legacy spellings
     "PROGRAM": T.PROGRAM, "FUNC": T.FUNC, "RETURN": T.RETURN,
     "INT": T.INT, "FLOAT": T.FLOAT, "CHAR": T.CHAR,
     "STRING": T.STRING, "BOOL": T.BOOL,
     "IF": T.IF, "ELSE": T.ELSE, "PRINT": T.PRINT, "READ": T.READ,
 }
 
-# Longest operators MUST be tried before shorter ones (maximal munch).
-# For example ">=" must win over ">", and "+=" must win over "+".
 OPERATOR_TOKENS = {
     "+": T.PLUS, "-": T.MINUS, "*": T.STAR, "/": T.SLASH, "%": T.PERCENT,
     "=": T.ASSIGN, "+=": T.PLUSEQ, "-=": T.MINUSEQ, "*=": T.MULEQ,
@@ -59,7 +48,6 @@ DELIMITER_TOKENS = {
 
 OPERATORS_BY_LENGTH = sorted(OPERATOR_TOKENS.keys(), key=len, reverse=True)
 
-# Escape sequences accepted inside CHARLIT and STRINGLIT.
 ESCAPES = {
     "n": "\n",
     "t": "\t",

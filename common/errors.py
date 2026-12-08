@@ -1,11 +1,3 @@
-"""
-Shared error type used by every compiler phase.
-
-Initial Phase 2 version written by Member 1 so the lexer can raise errors.
-Member 2 reviews and extends this file in Phase 4. Nobody else edits it.
-"""
-
-
 class CompilerError(Exception):
     """Base class for all compiler errors.
 
